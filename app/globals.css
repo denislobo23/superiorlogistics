@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #14233B;
+  --navy: #1F3A5F;
+  --amber: #C8861C;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: theme(colors.paper);
+  color: theme(colors.ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .container-x { @apply max-w-container mx-auto px-5 sm:px-8; }
+
+  /* eyebrow label with the route-line motif handled separately */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber;
+  }
+
+  /* primary / secondary buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors; }
+  .btn-amber { @apply btn bg-amber text-white px-6 py-3 hover:bg-[#a96f14]; }
+  .btn-ink { @apply btn bg-ink text-white px-6 py-3 hover:bg-navy; }
+  .btn-ghost { @apply btn border border-line px-6 py-3 text-ink hover:border-ink; }
+
+  .card { @apply rounded-xl2 border border-line bg-white overflow-hidden transition-shadow hover:shadow-[0_12px_40px_-18px_rgba(20,35,59,0.35)]; }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
