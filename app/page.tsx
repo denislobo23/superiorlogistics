@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       {/* ---- Hero: the matching thesis, not a stat block ---- */}
-      <section className="container-x grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+      <section className="container-x grid items-stretch gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         <div>
           <Eyebrow>Independent logistics matching</Eyebrow>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
@@ -38,13 +38,11 @@ export default function Home() {
           </dl>
         </div>
 
-        <div className="relative">
-          <div className="overflow-hidden rounded-xl2 border border-line">
-            <Image src="/images/hero.jpg" alt="Modern Australian distribution warehouse"
-              width={1920} height={1080} priority
-              className="h-full w-full object-cover" />
-          </div>
-          <div className="absolute -bottom-4 -left-4 hidden rounded-xl border border-line bg-white px-5 py-4 shadow-lg sm:block">
+        <div className="relative min-h-[320px] overflow-hidden rounded-xl2 border border-line lg:min-h-0">
+          <Image src="/images/hero.jpg" alt="Modern Australian distribution warehouse"
+            fill priority sizes="(max-width:1024px) 100vw, 48vw"
+            className="object-cover" />
+          <div className="absolute bottom-4 left-4 hidden rounded-xl border border-line bg-white px-5 py-4 shadow-lg sm:block">
             <RouteLine className="text-amber" />
             <p className="mt-1 text-sm font-medium text-ink">Shipper → matched partner</p>
           </div>
